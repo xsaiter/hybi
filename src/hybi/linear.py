@@ -1,11 +1,10 @@
-from typing import TypeAlias
 from __future__ import annotations
 from dataclasses import dataclass
-import numpy as np
-from numpy.typing import ArrayLike, NDArray
 
-Matrix: TypeAlias = NDArray[np.float64]
-Vector: TypeAlias = NDArray[np.float64]
+from typing import TypeAlias
+import numpy as np
+
+from hybi import lia as lia
 
 
 @dataclass(frozen=True)
@@ -15,8 +14,13 @@ class PerceptronConvergenceResult:
 
 @dataclass(frozen=True)
 class TrainingSet:
-    features: Matrix
-    desired_response: Vector
+    features: lia.Matrix
+    desired_response: lia.Vector
+
+    def is_valid(self) -> bool:
+        _, m = self.features.shape
+        nv = self.desired_response.shape
+        return m == nv
 
 
 class Perceptron:
